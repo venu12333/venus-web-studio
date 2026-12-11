@@ -25,7 +25,7 @@ test('share preview tags, image and favicon are in place', async ({ page, reques
   await page.goto('/')
   const og = await page.locator('meta[property="og:image"]').getAttribute('content')
   expect(og).toMatch(/^https:\/\/.+\/og-image\.jpg$/)
-  for (const asset of ['/og-image.jpg', '/favicon.svg', '/hero.jpg', '/hero-mobile.jpg', '/work/drkiranmaireddy.jpg']) {
+  for (const asset of ['/og-image.jpg', '/favicon.svg', '/hero.jpg', '/hero-mobile.jpg', '/work/drkiranmaireddy.jpg', '/work/trustvault.jpg', '/work/alanaatiragam.jpg']) {
     const r = await request.get(asset)
     expect(r.status(), asset).toBe(200)
   }

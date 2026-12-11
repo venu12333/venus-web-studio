@@ -93,6 +93,16 @@ export const projects = [
     tags: ['Node.js', 'PostgreSQL', 'Login & security', 'Web app'],
   },
   {
+    title: 'Alanaati Ragam',
+    category: 'Web apps',
+    type: 'Event website · Bookings',
+    url: 'https://alanaatiragam.com',
+    image: '/work/alanaatiragam.jpg',
+    description:
+      'Website for a nostalgic Telugu sing-along evening: event details, photo gallery, online seat bookings with login and a "My bookings" page for guests.',
+    tags: ['Event bookings', 'Login', 'Gallery', 'Custom domain'],
+  },
+  {
     title: 'CareWell Clinic',
     category: 'Live demos',
     type: 'Live demo · Healthcare',

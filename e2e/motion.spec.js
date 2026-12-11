@@ -4,7 +4,7 @@ test('work filter tabs show the right projects', async ({ page }) => {
   await page.goto('/#work')
   const work = page.locator('#work')
   const cards = work.locator('a.group')
-  const expected = { 'All': 5, 'Client work': 1, 'Web apps': 1, 'Live demos': 3 }
+  const expected = { 'All': 6, 'Client work': 1, 'Web apps': 2, 'Live demos': 3 }
   for (const [tab, n] of Object.entries(expected)) {
     await work.getByRole('tab', { name: tab }).click()
     await expect(work.getByRole('tab', { name: tab })).toHaveAttribute('aria-selected', 'true')
@@ -15,6 +15,9 @@ test('work filter tabs show the right projects', async ({ page }) => {
   await expect(tv).toHaveAttribute('href', 'https://trustvault-dnnk.onrender.com')
   await expect(tv).toHaveAttribute('target', '_blank')
   await expect(tv.locator('img')).toHaveJSProperty('complete', true)
+  const alana = cards.filter({ hasText: 'Alanaati Ragam' })
+  await expect(alana).toHaveAttribute('href', 'https://alanaatiragam.com')
+  await expect(alana).toHaveAttribute('target', '_blank')
 })
 
 test('logo shows the linked-ee mark and lowercase wordmark', async ({ page, request }) => {

@@ -5,7 +5,8 @@ test('every demo has the demo bar with a way back and a call to action', async (
     await page.goto(path)
     await expect(page.getByRole('link', { name: 'Get one like this' })).toBeVisible()
     await page.getByRole('link', { name: /veenus web studio/ }).first().click()
-    await expect(page.locator('#work')).toBeInViewport()
+    await expect(page).toHaveURL(/\/$/)
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0)
   }
 })
 

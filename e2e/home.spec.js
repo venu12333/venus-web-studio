@@ -123,12 +123,24 @@ test('page stays still when nobody touches it', async ({ page }) => {
   expect(await page.evaluate(() => window.scrollY)).toBe(start)
 })
 
-test('coming back from a demo lands on Work, then a refresh starts at the top', async ({ page }) => {
-  await page.goto('/demo/clinic')
-  await page.getByRole('link', { name: /veenus web studio/ }).first().click()
+test('old links with #work still work once, then the address is cleaned so refresh starts at the top', async ({ page }) => {
+  await page.goto('/#work')
   await expect(page.locator('#work')).toBeInViewport()
   await expect.poll(() => new URL(page.url()).hash).toBe('')
   await page.reload()
   await page.waitForTimeout(800)
   expect(await page.evaluate(() => window.scrollY)).toBe(0)
+})
+
+test('coming back from a demo opens the home page at the top', async ({ page }) => {
+  await page.goto('/demo/real-estate')
+  await expect.poll(async () => {
+    await page.evaluate(() => window.scrollTo({ top: 1500, behavior: 'instant' }))
+    return page.evaluate(() => window.scrollY)
+  }).toBeGreaterThan(1000)
+  await page.getByRole('link', { name: /veenus web studio/ }).first().click()
+  await expect(page).toHaveURL(/\/$/)
+  // at the top within a moment of navigating (no slow scroll-up animation)
+  await expect.poll(() => page.evaluate(() => window.scrollY), { timeout: 1000 }).toBe(0)
+  await expect(page.locator('h1')).toBeInViewport()
 })

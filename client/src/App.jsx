@@ -13,7 +13,8 @@ function ScrollToTop() {
   const { pathname, hash } = useLocation()
   useEffect(() => {
     if (!hash) {
-      window.scrollTo(0, 0)
+      // New page: start at the top immediately (no visible smooth-scroll animation).
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
       return
     }
     // Arrived with a #section (e.g. "Back to veenus" from a demo): jump there once,
@@ -26,7 +27,7 @@ function ScrollToTop() {
     events.forEach((ev) => window.addEventListener(ev, cancel, true))
     const t = setTimeout(() => {
       stop()
-      document.querySelector(hash)?.scrollIntoView()
+      document.querySelector(hash)?.scrollIntoView({ behavior: 'instant' })
       clean()
     }, 120)
     return () => { clearTimeout(t); stop() }
