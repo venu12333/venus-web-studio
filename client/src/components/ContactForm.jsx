@@ -21,7 +21,7 @@ export default function ContactForm() {
       setStatus('sent')
       setForm(empty)
     } catch (err) {
-      setError(err.name === 'AbortError' ? 'The server took too long. Please message me on WhatsApp.' : err.message)
+      setError(err.name === 'AbortError' ? 'The server took too long. Please message us on WhatsApp.' : err.message)
       setStatus('error')
     }
   }
@@ -30,8 +30,8 @@ export default function ContactForm() {
     return (
       <div className="card flex flex-col items-center gap-3 py-12 text-center">
         <CheckCircle2 className="h-12 w-12 text-emerald-500" />
-        <h3 className="text-xl font-bold text-ink">Thanks! I got your message.</h3>
-        <p className="text-slate-600">I'll get back to you within a few hours. For a quicker reply, message me on WhatsApp.</p>
+        <h3 className="text-xl font-bold text-ink">Thanks! We got your message.</h3>
+        <p className="text-slate-600">We'll get back to you within a few hours. For a quicker reply, message us on WhatsApp.</p>
         <button onClick={() => setStatus('idle')} className="btn-ghost mt-2">Send another message</button>
       </div>
     )
@@ -63,7 +63,7 @@ export default function ContactForm() {
           </select>
         </label>
       </div>
-      <label className="block text-sm font-medium text-ink">Tell me about your website
+      <label className="block text-sm font-medium text-ink">Tell us about your website
         <textarea rows={4} maxLength={2000} value={form.message} onChange={set('message')} className="input mt-1.5 resize-y" placeholder="What does your business do? Do you have a website now?" />
       </label>
       {/* Honeypot: hidden from people, bots fill it in */}
@@ -77,7 +77,7 @@ export default function ContactForm() {
       <button type="submit" disabled={status === 'sending'} className="btn-primary w-full disabled:opacity-70">
         {status === 'sending' ? (<><Loader2 className="h-4 w-4 animate-spin" /> Sending…</>) : 'Send message'}
       </button>
-      <p className="text-center text-xs text-slate-500">I reply within a few hours. Your details are never shared.</p>
+      <p className="text-center text-xs text-slate-500">We reply within a few hours. Your details are never shared.</p>
     </form>
   )
 }

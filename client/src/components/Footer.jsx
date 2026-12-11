@@ -28,7 +28,7 @@ export default function Footer() {
         </div>
       </div>
       <div className="border-t border-slate-200 py-5 text-center text-xs text-slate-500">
-        © {new Date().getFullYear()} {site.brand}. Designed & built by {site.owner}.
+        © {new Date().getFullYear()} {site.brand}. All rights reserved.
       </div>
     </footer>
   )

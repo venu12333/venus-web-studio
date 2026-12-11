@@ -5,7 +5,6 @@
 
 export const site = {
   brand: 'Venus Web Studio',      // brand / business name
-  owner: 'Venu',                 // your name, used in "Hi, I'm ..."
   tagline: 'Websites that bring you customers.',
   city: 'Hyderabad, India',
 
@@ -20,7 +19,7 @@ export const site = {
   showPrices: false,             // set true to show the package prices below
 }
 
-export const whatsappLink = (text = `Hi ${site.owner}, I'd like a website.`) =>
+export const whatsappLink = (text = `Hi ${site.brand}, I'd like a website.`) =>
   `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`
 
 export const industries = [
@@ -109,7 +108,7 @@ export const features = [
 
 export const process = [
   { title: 'Talk', text: 'A quick call to understand your business, customers and goals.' },
-  { title: 'Design', text: 'I show you the look and layout first. Nothing is built until you like it.' },
+  { title: 'Design', text: 'We show you the look and layout first. Nothing is built until you like it.' },
   { title: 'Build', text: 'Your site is built, filled with your content and tested on every device.' },
   { title: 'Launch', text: 'Domain, hosting, SSL and Google set up. Your site goes live.' },
   { title: 'Support', text: 'Free maintenance & support after launch for changes and fixes.' },
@@ -137,8 +136,8 @@ export const plan = {
 
 export const faqs = [
   { q: 'How long does a website take?', a: 'A one-page site takes about 3–5 days. A full business site usually takes 1–2 weeks, depending on how quickly the content (text and photos) is ready.' },
-  { q: 'Do I need to buy a domain and hosting?', a: 'I can handle it for you. A .com or .in domain costs roughly ₹800–1,200 a year, and I’ll suggest the cheapest reliable hosting for your needs.' },
-  { q: 'Can I update the website myself?', a: 'You don’t need to. Maintenance & support are free: just send me the changes on WhatsApp and I’ll update the site for you.' },
+  { q: 'Do I need to buy a domain and hosting?', a: 'We can handle it for you. A .com or .in domain costs roughly ₹800–1,200 a year, and we’ll suggest the cheapest reliable hosting for your needs.' },
+  { q: 'Can I update the website myself?', a: 'You don’t need to. Maintenance & support are free: just send us the changes on WhatsApp and we’ll update the site for you.' },
   { q: 'Will my website show up on Google?', a: 'Yes. Every site comes with full SEO: page titles and descriptions, a sitemap, Google Search Console and a properly set up Google Business Profile, which matters most for local businesses.' },
-  { q: 'I don’t have photos or text. Can you help?', a: 'Yes. I can write the content with you and suggest good-quality images. For doctors, I keep the content within medical advertising guidelines.' },
+  { q: 'I don’t have photos or text. Can you help?', a: 'Yes. We can write the content with you and suggest good-quality images. For doctors, we keep the content within medical advertising guidelines.' },
 ]

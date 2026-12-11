@@ -33,8 +33,8 @@ function Hero() {
             <Sparkles className="h-4 w-4 text-amber-300" /> Website design & development
           </p>
           <h1 className="mt-6 text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl lg:text-6xl">
-            Hi, I'm {site.owner}. <br />
-            <span className="bg-gradient-to-r from-indigo-300 via-fuchsia-300 to-amber-200 bg-clip-text text-transparent">I build websites that bring you customers.</span>
+            Hi, we're Venus. <br />
+            <span className="bg-gradient-to-r from-indigo-300 via-fuchsia-300 to-amber-200 bg-clip-text text-transparent">We build websites that bring you customers.</span>
           </h1>
           <p className="mt-6 max-w-xl text-lg text-slate-200">
             Custom websites for <strong className="text-white">doctors & clinics</strong>, <strong className="text-white">real estate</strong>,
@@ -42,7 +42,7 @@ function Hero() {
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <a href="#contact" className="btn-primary">Get your website <ArrowRight className="h-4 w-4" /></a>
-            <a href="#work" className="btn border border-white/40 text-white hover:bg-white/10">See my work</a>
+            <a href="#work" className="btn border border-white/40 text-white hover:bg-white/10">See our work</a>
           </div>
           <div className="mt-10 flex flex-wrap gap-x-8 gap-y-3 text-sm text-slate-200">
             {['Unlimited pages', 'Full SEO', 'Free maintenance & support'].map((t) => (
@@ -101,7 +101,7 @@ function Work() {
   return (
     <section id="work" className="py-20 sm:py-28">
       <div className="container-x">
-        <SectionTitle eyebrow="Work" title="Real projects & live demos" text="Click any demo to try a complete working website, just like the one I'd build for you." />
+        <SectionTitle eyebrow="Work" title="Real projects & live demos" text="Click any demo to try a complete working website, just like the one we'd build for you." />
         <div className="mt-14 grid gap-8 md:grid-cols-2">
           {projects.map((p) => (
             <ProjectLink key={p.title} project={p} className="group block overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-xl">
@@ -129,7 +129,7 @@ function Features() {
     <section className="bg-ink py-20 text-slate-300 sm:py-28">
       <div className="container-x">
         <div className="mx-auto max-w-2xl text-center">
-          <p className="text-sm font-semibold uppercase tracking-wider text-brand-500">Why work with me</p>
+          <p className="text-sm font-semibold uppercase tracking-wider text-brand-500">Why work with us</p>
           <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">Everything a business website needs, included</h2>
         </div>
         <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -169,7 +169,7 @@ function Pricing() {
   return (
     <section id="pricing" className="bg-slate-50 py-20 sm:py-28">
       <div className="container-x">
-        <SectionTitle eyebrow="What you get" title="One package. Everything included." text="No page limits, no hidden extras. Tell me about your business and I'll send a clear quote within a day." />
+        <SectionTitle eyebrow="What you get" title="One package. Everything included." text="No page limits, no hidden extras. Tell us about your business and we'll send a clear quote within a day." />
         <div className="mx-auto mt-14 max-w-4xl overflow-hidden rounded-3xl border border-brand-500 bg-white shadow-xl ring-2 ring-brand-500">
           <div className="grid md:grid-cols-5">
             <div className="flex flex-col justify-between gap-8 bg-gradient-to-br from-brand-600 to-fuchsia-600 p-8 text-white md:col-span-2">
@@ -180,7 +180,7 @@ function Pricing() {
               <div>
                 <p className="text-4xl font-extrabold">{site.showPrices && plan.price ? plan.price : 'Custom quote'}</p>
                 <p className="mt-1 text-sm text-white/80">Based on what your business needs</p>
-                <a href="#contact" className="btn mt-6 w-full bg-white text-brand-700 hover:bg-brand-50">Get my quote</a>
+                <a href="#contact" className="btn mt-6 w-full bg-white text-brand-700 hover:bg-brand-50">Get a quote</a>
               </div>
             </div>
             <ul className="grid gap-3 p-8 text-sm sm:grid-cols-2 md:col-span-3">
@@ -222,7 +222,7 @@ function Contact() {
     <section id="contact" className="bg-gradient-to-b from-brand-50 to-white py-20 sm:py-28">
       <div className="container-x grid gap-12 lg:grid-cols-2">
         <div>
-          <SectionTitle center={false} eyebrow="Contact" title="Let's build your website" text="Tell me a little about your business. I'll reply with ideas and a clear price, with no obligation." />
+          <SectionTitle center={false} eyebrow="Contact" title="Let's build your website" text="Tell us a little about your business. We'll reply with ideas and a clear price, with no obligation." />
           <div className="mt-8 space-y-4">
             <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="btn bg-[#25D366] text-white hover:brightness-95">
               <WhatsAppIcon className="h-5 w-5" /> Chat on WhatsApp
