@@ -27,7 +27,7 @@ services:
 
   # Frontend: React static site (free, always on, served from CDN)
   - type: web
-    name: venus-web-studio
+    name: veenus-web-studio   # renamed in the dashboard; the URL stays venus-web-studio.onrender.com
     runtime: static
     rootDir: client
     buildCommand: npm ci && npm run build
