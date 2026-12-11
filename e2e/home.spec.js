@@ -5,29 +5,36 @@ test.beforeEach(async ({ page }) => { await page.goto('/') })
 
 test('hero speaks as the studio, with the agreed wording', async ({ page }) => {
   const h1 = page.locator('h1')
-  await expect(h1).toContainText("Hi, we're Venus.")
+  await expect(h1).toContainText("Hi, we're veenus.")
   await expect(h1).toContainText('We build websites that bring you customers.')
   for (const t of ['Unlimited pages', 'Full SEO', 'Free maintenance & support']) await expect(page.getByText(t, { exact: true }).first()).toBeVisible()
   const body = await page.locator('body').innerText()
   expect(body).not.toMatch(/\bI'm\b|\b1 month\b|basic SEO|Venu\b(?! ?s)/i)
 })
 
-test('logo is the lowercase venus wordmark and goes home', async ({ page }) => {
-  const logo = page.getByRole('link', { name: 'Venus Web Studio' }).first()
-  await expect(logo).toContainText('venus')
+test('brand is lowercase veenus everywhere; logo goes home', async ({ page }) => {
+  const logo = page.getByRole('link', { name: 'veenus web studio' }).first()
+  await expect(logo).toContainText('veenus')
   await expect(logo).toContainText('web studio')
+  for (const path of ['/', '/demo/clinic']) {
+    await page.goto(path)
+    const text = await page.locator('body').innerText()
+    expect(text, 'old or capitalised brand on ' + path).not.toMatch(/Veenus|VEENUS|\bVenus\b|\bvenus\b/)
+    await expect(page).toHaveTitle(/^veenus web studio/)
+  }
 })
 
-test('menu links scroll to each section', async ({ page, isMobile }) => {
-  for (const [label, id] of [['Services', 'services'], ['Work', 'work'], ['Process', 'process'], ['Package', 'pricing'], ['FAQ', 'faq']]) {
-    if (isMobile) await page.getByRole('button', { name: 'Toggle menu' }).click()
+test('menu links scroll to each section', async ({ page }) => {
+  for (const [label, id] of [['Services', 'services'], ['Marketing', 'marketing'], ['Work', 'work'], ['Process', 'process'], ['Package', 'pricing'], ['FAQ', 'faq']]) {
+    const toggle = page.getByRole('button', { name: 'Toggle menu' })
+    if (await toggle.isVisible()) await toggle.click()
     await page.getByRole('banner').getByRole('link', { name: label, exact: true }).click()
     await expect(page.locator(`#${id}`)).toBeInViewport()
   }
 })
 
-test('mobile menu opens and closes', async ({ page, isMobile }) => {
-  test.skip(!isMobile, 'phones only')
+test('phone/tablet menu opens and closes', async ({ page }) => {
+  test.skip(!(await page.getByRole('button', { name: 'Toggle menu' }).isVisible()), 'full menu shown at this width')
   const toggle = page.getByRole('button', { name: 'Toggle menu' })
   await expect(toggle).toHaveAttribute('aria-expanded', 'false')
   await toggle.click()
@@ -65,7 +72,7 @@ test('WhatsApp and email links point to the real contacts', async ({ page }) => 
   expect(await wa.count()).toBeGreaterThanOrEqual(3)
   for (const href of await wa.evaluateAll((as) => as.map((a) => a.href))) {
     expect(href).toContain(`wa.me/${WHATSAPP}`)
-    expect(decodeURIComponent(href)).toContain('Hi Venus Web Studio')
+    expect(decodeURIComponent(href)).toContain('Hi veenus web studio')
   }
   await expect(page.locator(`a[href="mailto:${EMAIL}"]`).first()).toBeAttached()
   await expect(page.getByRole('link', { name: 'Chat on WhatsApp' }).last()).toBeVisible() // floating button
@@ -87,4 +94,13 @@ test('FAQ answers open and close', async ({ page }) => {
   await expect(page.getByText('Every site comes with full SEO')).toBeVisible()
   await q.click()
   await expect(q).toHaveAttribute('aria-expanded', 'false')
+})
+
+test('digital marketing section lists all growth services and leads to contact', async ({ page }) => {
+  const sec = page.locator('#marketing')
+  await expect(sec.getByRole('heading', { level: 2 })).toHaveText('Digital marketing that grows your business')
+  for (const t of ['Digital Marketing', 'SEO & Google Ranking', 'Google Business Profile', 'Google & Meta Ads', 'Logo & Branding', 'Custom Web Apps'])
+    await expect(sec.getByRole('heading', { name: t, exact: true })).toBeAttached()
+  await sec.getByRole('link', { name: 'Grow my business' }).click()
+  await expect(page.locator('#contact')).toBeInViewport()
 })

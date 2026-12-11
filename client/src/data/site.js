@@ -4,7 +4,7 @@
 // ─────────────────────────────────────────────────────────────
 
 export const site = {
-  brand: 'Venus Web Studio',      // brand / business name
+  brand: 'veenus web studio',      // brand name, always lowercase
   tagline: 'Websites that bring you customers.',
   city: 'Hyderabad, India',
 
@@ -61,9 +61,20 @@ export const industries = [
   },
 ]
 
+// "More than websites": growth services offered alongside the website.
+export const growthServices = [
+  { icon: 'Megaphone', title: 'Digital Marketing', text: 'Social media posts, reels and campaigns on Instagram, Facebook and WhatsApp that keep customers coming back.' },
+  { icon: 'Search', title: 'SEO & Google Ranking', text: 'Rank higher on Google with on-page SEO, keywords, speed fixes and monthly ranking reports.' },
+  { icon: 'MapPin', title: 'Google Business Profile', text: 'Set up and optimise your Google Maps listing so nearby customers find, call and visit you.' },
+  { icon: 'Target', title: 'Google & Meta Ads', text: 'Paid campaigns that bring enquiries fast, with clear targeting and no wasted budget.' },
+  { icon: 'Palette', title: 'Logo & Branding', text: 'A logo, colours and social media templates so your business looks the same everywhere.' },
+  { icon: 'AppWindow', title: 'Custom Web Apps', text: 'Booking systems, dashboards and secure portals built for how your business actually works.' },
+]
+
 export const projects = [
   {
     title: 'Dr. Kiranmai Reddy, Gynaecologist',
+    category: 'Client work',
     type: 'Client project · Healthcare',
     url: 'https://drkiranmaireddy.com',
     image: '/work/drkiranmaireddy.jpg',
@@ -72,7 +83,18 @@ export const projects = [
     tags: ['WordPress', 'SEO', 'Appointment form', 'Mobile-first'],
   },
   {
+    title: 'TrustVault',
+    category: 'Web apps',
+    type: 'Web app · Secure document sharing',
+    url: 'https://trustvault-dnnk.onrender.com',
+    image: '/work/trustvault.jpg',
+    description:
+      'A full web app for sharing documents securely: private by default, view or download permissions per person, instant revoke and a tamper-evident audit log. Includes sign-up, login and password reset by email.',
+    tags: ['Node.js', 'PostgreSQL', 'Login & security', 'Web app'],
+  },
+  {
     title: 'CareWell Clinic',
+    category: 'Live demos',
     type: 'Live demo · Healthcare',
     url: '/demo/clinic',
     image: 'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1200&q=70',
@@ -81,6 +103,7 @@ export const projects = [
   },
   {
     title: 'GreenNest Realty',
+    category: 'Live demos',
     type: 'Live demo · Real estate',
     url: '/demo/real-estate',
     image: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=70',
@@ -89,6 +112,7 @@ export const projects = [
   },
   {
     title: 'Spice Route Kitchen',
+    category: 'Live demos',
     type: 'Live demo · Restaurant',
     url: '/demo/restaurant',
     image: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=70',

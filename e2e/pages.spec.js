@@ -5,7 +5,7 @@ for (const path of routes) {
   test(`${path} loads cleanly: no errors, no sideways scroll, no broken images`, async ({ page }) => {
     const errors = watchErrors(page)
     await page.goto(path)
-    await expect(page).toHaveTitle(/Venus Web Studio/)
+    await expect(page).toHaveTitle(/veenus web studio/)
     await expect(page.locator('h1')).toBeVisible()
     await expectNoHorizontalScroll(page)
     await expectImagesLoaded(page)
@@ -29,5 +29,5 @@ test('share preview tags, image and favicon are in place', async ({ page, reques
     const r = await request.get(asset)
     expect(r.status(), asset).toBe(200)
   }
-  await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /Venus Web Studio/)
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /veenus web studio/)
 })

@@ -21,3 +21,30 @@ section[id] { scroll-margin-top: 5rem; }
 @utility btn-ghost { @apply btn border border-slate-300 text-ink hover:border-slate-400 hover:bg-slate-50 focus-visible:ring-slate-400; }
 @utility card { @apply rounded-2xl border border-slate-200 bg-white p-6 shadow-sm; }
 @utility input { @apply w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-ink placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20; }
+
+/* ── Motion ─────────────────────────────────────────── */
+.reveal { transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
+.reveal-hidden { opacity: 0; transform: translateY(28px); }
+.reveal-shown { opacity: 1; transform: none; }
+
+@keyframes kenburns { from { transform: scale(1); } to { transform: scale(1.08) translateX(-1%); } }
+.animate-kenburns { animation: kenburns 22s ease-in-out infinite alternate; transform-origin: 70% 50%; }
+
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+.animate-rise { animation: rise .8s cubic-bezier(.2,.7,.2,1) both; }
+
+@keyframes shimmer { from { background-position: 0% 50%; } to { background-position: 200% 50%; } }
+.animate-shimmer { background-size: 200% auto; animation: shimmer 6s linear infinite; }
+
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.animate-marquee { animation: marquee 32s linear infinite; }
+.marquee:hover .animate-marquee { animation-play-state: paused; }
+
+@keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+.animate-float { animation: float 6s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal, .reveal-hidden { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .animate-kenburns, .animate-rise, .animate-shimmer, .animate-marquee, .animate-float { animation: none !important; }
+}

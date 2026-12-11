@@ -1,4 +1,4 @@
-# Venus Web Studio
+# veenus web studio
 
 Portfolio and lead-generation site for a freelance web developer who builds websites for
 doctors, real estate, restaurants and local businesses. It includes three working demo sites.

@@ -4,7 +4,7 @@ test('every demo has the demo bar with a way back and a call to action', async (
   for (const path of ['/demo/clinic', '/demo/real-estate', '/demo/restaurant']) {
     await page.goto(path)
     await expect(page.getByRole('link', { name: 'Get one like this' })).toBeVisible()
-    await page.getByRole('link', { name: /Venus Web Studio/ }).first().click()
+    await page.getByRole('link', { name: /veenus web studio/ }).first().click()
     await expect(page.locator('#work')).toBeInViewport()
   }
 })
