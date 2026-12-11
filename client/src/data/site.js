@@ -4,7 +4,7 @@
 // ─────────────────────────────────────────────────────────────
 
 export const site = {
-  brand: 'Venu Web Studio',      // brand / business name
+  brand: 'Venus Web Studio',      // brand / business name
   owner: 'Venu',                 // your name, used in "Hi, I'm ..."
   tagline: 'Websites that bring you customers.',
   city: 'Hyderabad, India',

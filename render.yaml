@@ -2,7 +2,7 @@
 services:
   # Backend: Node/Express API (free plan sleeps after ~15 min idle)
   - type: web
-    name: venu-web-studio-api
+    name: venus-web-studio-api
     runtime: node
     plan: free
     rootDir: server
@@ -13,7 +13,7 @@ services:
       - key: NODE_VERSION
         value: "22"
       - key: ALLOWED_ORIGINS
-        sync: false   # e.g. https://venu-web-studio.onrender.com
+        sync: false   # e.g. https://venus-web-studio.onrender.com
       - key: RESEND_API_KEY
         sync: false
       - key: LEAD_TO_EMAIL
@@ -23,14 +23,14 @@ services:
 
   # Frontend: React static site (free, always on, served from CDN)
   - type: web
-    name: venu-web-studio
+    name: venus-web-studio
     runtime: static
     rootDir: client
     buildCommand: npm ci && npm run build
     staticPublishPath: dist
     envVars:
       - key: VITE_API_URL
-        sync: false   # e.g. https://venu-web-studio-api.onrender.com
+        sync: false   # e.g. https://venus-web-studio-api.onrender.com
     routes:
       - type: rewrite
         source: /*
