@@ -1,5 +1,5 @@
 {
-  "name": "venus-web-studio",
+  "name": "veenus-web-studio",
   "private": true,
   "scripts": {
     "install:all": "npm --prefix client install && npm --prefix server install",
