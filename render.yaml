@@ -13,7 +13,7 @@ services:
       - key: NODE_VERSION
         value: "22"
       - key: ALLOWED_ORIGINS   # sites allowed to send enquiries (not secret)
-        value: https://veenuswebstudio.onrender.com,https://venus-web-studio.onrender.com
+        value: https://veenuswebstudio.onrender.com
       - key: RESEND_API_KEY
         sync: false
       - key: LEAD_TO_EMAIL
