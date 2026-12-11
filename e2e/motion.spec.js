@@ -71,3 +71,13 @@ test('hero lines enter one after another (staggered)', async ({ page }) => {
   expect(delays).toEqual(['0s', '0.12s', '0.24s', '0.36s', '0.48s'])
   await expect(page.locator('h1')).toHaveCSS('opacity', '1', { timeout: 5000 })
 })
+
+test('ticker strip sits directly under the menu bar, above the hero', async ({ page }) => {
+  await page.goto('/')
+  const nav = await page.getByRole('banner').boundingBox()
+  const strip = await page.locator('.marquee').boundingBox()
+  const hero = await page.locator('h1').boundingBox()
+  expect(Math.abs(strip.y - (nav.y + nav.height))).toBeLessThanOrEqual(1)
+  expect(strip.y + strip.height).toBeLessThanOrEqual(hero.y)
+  await expect(page.locator('.marquee')).toBeInViewport()
+})

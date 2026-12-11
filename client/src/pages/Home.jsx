@@ -68,7 +68,7 @@ function Ticker() {
     </div>
   )
   return (
-    <div className="marquee overflow-hidden border-y border-white/10 bg-ink py-4 text-sm font-semibold uppercase tracking-widest text-slate-300">
+    <div className="marquee overflow-hidden border-b border-white/10 bg-ink py-2.5 text-xs font-semibold uppercase tracking-widest text-slate-300 sm:text-sm">
       <div className="animate-marquee flex w-max">{row(false)}{row(true)}</div>
     </div>
   )
@@ -302,8 +302,8 @@ export default function Home() {
     <>
       <Navbar />
       <main>
-        <Hero />
         <Ticker />
+        <Hero />
         <Services />
         <Growth />
         <Work />
