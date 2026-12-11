@@ -43,30 +43,63 @@ function validate(body) {
   return { lead }
 }
 
-// Sends the lead to your inbox via Resend's HTTP API (free: 100 emails/day).
-// Render's free plan blocks SMTP ports, so an HTTP email API is used instead of Gmail SMTP.
+// ── Lead notifications ──────────────────────────────────────────
+// Email via Resend's HTTP API (free: 100 emails/day). Render's free plan blocks SMTP ports,
+// so an HTTP email API is used instead of Gmail SMTP.
 async function emailLead(lead) {
-  const key = process.env.RESEND_API_KEY
-  const to = process.env.LEAD_TO_EMAIL
-  if (!key || !to) {
-    console.log('[lead] (email not configured, logging only)', lead)
-    return
-  }
   const rows = Object.entries(lead)
     .map(([k, v]) => `<tr><td style="padding:6px 12px;font-weight:600">${k}</td><td style="padding:6px 12px">${escapeHtml(v || '-')}</td></tr>`)
     .join('')
   const res = await fetch('https://api.resend.com/emails', {
     method: 'POST',
-    headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
+    headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
     body: JSON.stringify({
-      from: process.env.LEAD_FROM_EMAIL || 'Portfolio <onboarding@resend.dev>',
-      to: [to],
+      from: process.env.LEAD_FROM_EMAIL || 'Venus Web Studio <onboarding@resend.dev>',
+      to: [process.env.LEAD_TO_EMAIL],
       reply_to: lead.email || undefined,
       subject: `New website enquiry: ${lead.name} (${lead.business})`,
-      html: `<h2>New enquiry from your portfolio</h2><table>${rows}</table>`,
+      html: `<h2>New enquiry from your website</h2><table>${rows}</table>`,
     }),
   })
   if (!res.ok) throw new Error(`Resend ${res.status}: ${await res.text()}`)
+}
+
+// WhatsApp alert to your own number via CallMeBot (free, personal alerts only).
+async function whatsappLead(lead) {
+  const text = [
+    '🆕 *New website enquiry*',
+    `👤 ${lead.name}`,
+    `📞 ${lead.phone}`,
+    lead.email && `✉️ ${lead.email}`,
+    `🏷️ ${lead.business}`,
+    lead.message && `💬 ${lead.message.slice(0, 500)}`,
+  ].filter(Boolean).join('\n')
+  const url = new URL('https://api.callmebot.com/whatsapp.php')
+  url.searchParams.set('phone', process.env.CALLMEBOT_PHONE)
+  url.searchParams.set('text', text)
+  url.searchParams.set('apikey', process.env.CALLMEBOT_APIKEY)
+  const res = await fetch(url, { signal: AbortSignal.timeout(15000) })
+  const body = await res.text()
+  if (!res.ok || /error|invalid/i.test(body)) throw new Error(`CallMeBot ${res.status}: ${body.slice(0, 200)}`)
+}
+
+const channels = [
+  { name: 'email', enabled: () => process.env.RESEND_API_KEY && process.env.LEAD_TO_EMAIL, send: emailLead },
+  { name: 'whatsapp', enabled: () => process.env.CALLMEBOT_PHONE && process.env.CALLMEBOT_APIKEY, send: whatsappLead },
+]
+
+// Sends to every configured channel at once. Succeeds if at least one channel worked
+// (or none are configured yet, in which case the lead is only logged).
+async function notifyLead(lead) {
+  console.log('[lead]', lead)
+  const active = channels.filter((c) => c.enabled())
+  if (active.length === 0) return
+  const results = await Promise.allSettled(active.map((c) => c.send(lead)))
+  results.forEach((r, i) => {
+    if (r.status === 'rejected') console.error(`[lead] ${active[i].name} failed:`, r.reason.message)
+    else console.log(`[lead] ${active[i].name} sent`)
+  })
+  if (results.every((r) => r.status === 'rejected')) throw new Error('All notification channels failed')
 }
 
 app.get('/api/health', (_req, res) => res.json({ ok: true }))
@@ -77,10 +110,10 @@ app.post('/api/contact', rateLimit, async (req, res) => {
   const { lead, error } = validate(req.body || {})
   if (error) return res.status(400).json({ error })
   try {
-    await emailLead(lead)
+    await notifyLead(lead)
     res.json({ ok: true })
   } catch (err) {
-    console.error('[lead] email failed', err.message, lead)
+    console.error('[lead] not delivered', err.message)
     res.status(502).json({ error: 'Could not send your message right now.' })
   }
 })

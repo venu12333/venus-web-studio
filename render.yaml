@@ -20,6 +20,10 @@ services:
         sync: false
       - key: LEAD_FROM_EMAIL
         sync: false
+      - key: CALLMEBOT_PHONE
+        sync: false   # e.g. +919966479469
+      - key: CALLMEBOT_APIKEY
+        sync: false
 
   # Frontend: React static site (free, always on, served from CDN)
   - type: web
