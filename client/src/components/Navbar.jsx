@@ -34,7 +34,7 @@ export default function Navbar() {
           ))}
           <a href="/#contact" className="btn-primary !py-2.5">Get a website</a>
         </div>
-        <button className="md:hidden" onClick={() => setOpen(!open)} aria-label="Toggle menu">
+        <button className="md:hidden" onClick={() => setOpen(!open)} aria-label="Toggle menu" aria-expanded={open}>
           {open ? <X /> : <Menu />}
         </button>
       </nav>

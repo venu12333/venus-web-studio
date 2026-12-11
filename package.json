@@ -5,6 +5,11 @@
     "install:all": "npm --prefix client install && npm --prefix server install",
     "dev:client": "npm --prefix client run dev",
     "dev:server": "npm --prefix server run dev",
-    "build": "npm --prefix client run build"
+    "build": "npm --prefix client run build",
+    "test": "playwright test",
+    "test:live": "BASE_URL=https://venus-web-studio.onrender.com playwright test --project=chrome-desktop --project=chrome-mobile"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0"
   }
 }

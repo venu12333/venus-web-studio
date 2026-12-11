@@ -12,13 +12,14 @@ app.use(helmet())
 app.use(cors({ origin: ALLOWED_ORIGINS }))
 app.use(express.json({ limit: '20kb' }))
 
-// ── Simple in-memory rate limit: 5 messages per IP per 10 minutes ──
+// ── Simple in-memory rate limit: RATE_LIMIT_MAX (default 5) messages per IP per 10 minutes ──
+const RATE_LIMIT_MAX = Number(process.env.RATE_LIMIT_MAX) || 5
 const hits = new Map()
 function rateLimit(req, res, next) {
   const now = Date.now()
   const windowMs = 10 * 60 * 1000
   const list = (hits.get(req.ip) || []).filter((t) => now - t < windowMs)
-  if (list.length >= 5) return res.status(429).json({ error: 'Too many messages. Please try again later or use WhatsApp.' })
+  if (list.length >= RATE_LIMIT_MAX) return res.status(429).json({ error: 'Too many messages. Please try again later or use WhatsApp.' })
   list.push(now)
   hits.set(req.ip, list)
   next()
