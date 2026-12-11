@@ -12,11 +12,12 @@ const links = [
 ]
 
 export function Logo() {
-  const [first, ...rest] = site.brand.split(' ')
+  // Wordmark is shown in lowercase ("venus web studio"); sentences keep normal case.
+  const [first, ...rest] = site.brand.toLowerCase().split(' ')
   return (
-    <Link to="/" className="flex items-center gap-2 text-lg font-extrabold tracking-tight text-ink">
-      <span className="grid h-9 w-9 place-items-center rounded-xl bg-brand-600 text-white">{site.brand[0]}</span>
-      <span>{first}<span className="text-brand-600">{rest.length ? ' ' + rest.join(' ') : ''}</span></span>
+    <Link to="/" className="flex items-center gap-2 text-xl font-extrabold tracking-tight text-ink" aria-label={site.brand}>
+      <span className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-brand-600 to-fuchsia-500 pb-1 text-2xl leading-none text-white">{first[0]}</span>
+      <span>{first}{rest.length > 0 && <span className="ml-1 font-semibold text-brand-600">{rest.join(' ')}</span>}</span>
     </Link>
   )
 }
