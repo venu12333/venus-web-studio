@@ -1,6 +1,7 @@
 import { Mail, Phone, MapPin } from 'lucide-react'
 import { site, whatsappLink } from '../data/site.js'
 import { Logo } from './Navbar.jsx'
+import EmailLink from './EmailLink.jsx'
 
 export default function Footer() {
   return (
@@ -13,7 +14,7 @@ export default function Footer() {
         <div className="text-sm">
           <p className="font-semibold text-ink">Contact</p>
           <ul className="mt-3 space-y-2 text-slate-600">
-            <li className="flex items-center gap-2"><Mail className="h-4 w-4" /><a href={`mailto:${site.email}`} className="hover:text-ink">{site.email}</a></li>
+            <li><EmailLink className="flex items-center gap-2 hover:text-ink"><Mail className="h-4 w-4" />Email us</EmailLink></li>
             <li className="flex items-center gap-2"><Phone className="h-4 w-4" /><a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="hover:text-ink">{site.phone} (WhatsApp)</a></li>
             <li className="flex items-center gap-2"><MapPin className="h-4 w-4" />{site.city}</li>
           </ul>

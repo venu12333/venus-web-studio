@@ -9,7 +9,9 @@ export const site = {
   city: 'Hyderabad, India',
 
   // Contact details
-  email: 'bukkavenugopalreddy306@gmail.com',
+  // Email is never shown on the page. It's kept in two parts and only joined when someone clicks an email button.
+  emailUser: 'bukkavenugopalreddy306',
+  emailDomain: 'gmail.com',
   phone: '+91 99664 79469',
   whatsapp: '919966479469',      // digits only, with country code (used for wa.me link)
   github: 'https://github.com/venu12333',
@@ -18,6 +20,9 @@ export const site = {
 
   showPrices: false,             // set true to show the package prices below
 }
+
+export const mailtoLink = () =>
+  `mailto:${site.emailUser}@${site.emailDomain}?subject=${encodeURIComponent('Website enquiry')}`
 
 export const whatsappLink = (text = `Hi ${site.brand}, I'd like a website.`) =>
   `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`
@@ -180,7 +185,7 @@ export const plan = {
 
 export const faqs = [
   { q: 'How long does a website take?', a: 'A one-page site takes about 3–5 days. A full business site usually takes 1–2 weeks, depending on how quickly the content (text and photos) is ready.' },
-  { q: 'Do I need to buy a domain and hosting?', a: 'We can handle it for you. A .com or .in domain costs roughly ₹800–1,200 a year, and we’ll suggest the cheapest reliable hosting for your needs.' },
+  { q: 'Do I need to buy a domain and hosting?', a: 'We can handle it all for you. Your own .com or .in domain and reliable hosting come at minimal charges, and we set everything up so you don’t have to.' },
   { q: 'Can I update the website myself?', a: 'You don’t need to. Maintenance & support are free: just send us the changes on WhatsApp and we’ll update the site for you.' },
   { q: 'Will my website show up on Google?', a: 'Yes. Every site comes with full SEO: page titles and descriptions, a sitemap, Google Search Console and a properly set up Google Business Profile, which matters most for local businesses.' },
   { q: 'I don’t have photos or text. Can you help?', a: 'Yes. We can write the content with you and suggest good-quality images. For doctors, we keep the content within medical advertising guidelines.' },

@@ -74,7 +74,6 @@ test('WhatsApp and email links point to the real contacts', async ({ page }) => 
     expect(href).toContain(`wa.me/${WHATSAPP}`)
     expect(decodeURIComponent(href)).toContain('Hi veenus web studio')
   }
-  await expect(page.locator(`a[href="mailto:${EMAIL}"]`).first()).toBeAttached()
   await expect(page.getByRole('link', { name: 'Chat on WhatsApp' }).last()).toBeVisible() // floating button
 })
 
@@ -143,4 +142,28 @@ test('coming back from a demo opens the home page at the top', async ({ page }) 
   // at the top within a moment of navigating (no slow scroll-up animation)
   await expect.poll(() => page.evaluate(() => window.scrollY), { timeout: 1000 }).toBe(0)
   await expect(page.locator('h1')).toBeInViewport()
+})
+
+test('no prices anywhere on the home page (prices are discussed directly)', async ({ page }) => {
+  const faq = page.locator('#faq button')
+  for (let i = 0; i < await faq.count(); i++) {
+    const b = faq.nth(i)
+    if ((await b.getAttribute('aria-expanded')) !== 'true') await b.click() // open each answer in turn
+    expect(await page.locator('main').innerText()).not.toMatch(/₹|\bRs\.?\s?\d|\bINR\b/)
+  }
+  await page.getByRole('button', { name: 'Do I need to buy a domain and hosting?' }).click()
+  await expect(page.getByText('minimal charges')).toBeVisible()
+})
+
+test('email address is never shown, but every email button opens a pre-filled email', async ({ page }) => {
+  await page.goto('/')
+  const html = await page.content()
+  expect(html).not.toContain(EMAIL) // not in text, links or attributes
+  const buttons = page.locator('[data-email-link]')
+  expect(await buttons.count()).toBeGreaterThanOrEqual(3) // floating, contact section, footer
+  await expect(page.getByRole('link', { name: 'Email us' }).first()).toBeVisible() // floating button
+  // clicking fills in the mailto link at that moment
+  const floating = buttons.first()
+  await floating.click()
+  await expect(floating).toHaveAttribute('href', `mailto:${EMAIL}?subject=Website%20enquiry`)
 })

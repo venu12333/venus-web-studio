@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowRight, Check, ChevronDown, ExternalLink, Sparkles } from 'lucide-react'
+import { ArrowRight, Check, ChevronDown, ExternalLink, Mail, Sparkles } from 'lucide-react'
 import Navbar from '../components/Navbar.jsx'
 import Footer from '../components/Footer.jsx'
 import WhatsAppButton from '../components/WhatsAppButton.jsx'
@@ -8,6 +8,7 @@ import SectionTitle from '../components/SectionTitle.jsx'
 import ContactForm from '../components/ContactForm.jsx'
 import Icon from '../components/Icon.jsx'
 import Reveal from '../components/Reveal.jsx'
+import EmailLink from '../components/EmailLink.jsx'
 import WhatsAppIcon from '../components/WhatsAppIcon.jsx'
 import { site, whatsappLink, industries, projects, features, process, plan, faqs, growthServices } from '../data/site.js'
 
@@ -285,7 +286,9 @@ function Contact() {
             <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="btn bg-[#25D366] text-white hover:brightness-95">
               <WhatsAppIcon className="h-5 w-5" /> Chat on WhatsApp
             </a>
-            <p className="text-sm text-slate-600">or email <a href={`mailto:${site.email}`} className="font-semibold text-brand-600">{site.email}</a></p>
+            <EmailLink className="btn ml-0 bg-gradient-to-r from-brand-600 to-fuchsia-500 text-white hover:brightness-110 sm:ml-3">
+              <Mail className="h-5 w-5" aria-hidden="true" /> Email us
+            </EmailLink>
           </div>
         </div>
         <ContactForm />
