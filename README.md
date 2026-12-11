@@ -37,9 +37,9 @@ To get real emails: `cp server/.env.example server/.env` and fill it in.
 1. Push this repo to GitHub.
 2. Render dashboard → **New → Blueprint** → pick the repo. It creates both services from `render.yaml`.
 3. Fill in the environment variables Render asks for:
-   - `venus-web-studio-api`: `ALLOWED_ORIGINS` = your static site URL (e.g. `https://venus-web-studio.onrender.com`),
+   - `venus-web-studio-api`: `ALLOWED_ORIGINS` is set in render.yaml (the site is `https://veenuswebstudio.onrender.com`),
      `RESEND_API_KEY`, `LEAD_TO_EMAIL` (your email).
-   - `venus-web-studio`: `VITE_API_URL` = the API URL (e.g. `https://venus-web-studio-api.onrender.com`).
+   - `veenuswebstudio`: `VITE_API_URL` is set in render.yaml (`https://venus-web-studio-api.onrender.com`).
 4. After setting `VITE_API_URL`, redeploy the static site (Vite bakes it in at build time).
 
 **Free plan notes:** the static site is always on. The API sleeps after ~15 min idle and takes

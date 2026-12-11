@@ -12,8 +12,8 @@ services:
     envVars:
       - key: NODE_VERSION
         value: "22"
-      - key: ALLOWED_ORIGINS
-        sync: false   # e.g. https://venus-web-studio.onrender.com
+      - key: ALLOWED_ORIGINS   # sites allowed to send enquiries (not secret)
+        value: https://veenuswebstudio.onrender.com,https://venus-web-studio.onrender.com
       - key: RESEND_API_KEY
         sync: false
       - key: LEAD_TO_EMAIL
@@ -27,7 +27,7 @@ services:
 
   # Frontend: React static site (free, always on, served from CDN)
   - type: web
-    name: veenus-web-studio   # renamed in the dashboard; the URL stays venus-web-studio.onrender.com
+    name: veenuswebstudio   # → https://veenuswebstudio.onrender.com
     runtime: static
     rootDir: client
     buildCommand: npm ci && npm run build
@@ -35,8 +35,8 @@ services:
     envVars:
       - key: NODE_VERSION
         value: "22"
-      - key: VITE_API_URL
-        sync: false   # e.g. https://venus-web-studio-api.onrender.com
+      - key: VITE_API_URL   # backend address (not secret)
+        value: https://venus-web-studio-api.onrender.com
     routes:
       - type: rewrite
         source: /*
