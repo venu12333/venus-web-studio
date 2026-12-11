@@ -144,6 +144,16 @@ export const projects = [
     description: 'A restaurant site with a tabbed menu, WhatsApp ordering and table reservations.',
     tags: ['React', 'Menu', 'WhatsApp order'],
   },
+  {
+    title: 'Market Anna',
+    category: 'Web apps',
+    type: 'Web app · Live market data',
+    url: 'https://marketanna.in',
+    image: '/work/marketanna.jpg',
+    description:
+      'Website for a live trading-education community: real-time Nifty, Bank Nifty and Sensex tickers with mini charts, member login and the daily live-session details.',
+    tags: ['Real-time data', 'Login', 'Custom domain', 'Web app'],
+  },
 ]
 
 export const features = [
