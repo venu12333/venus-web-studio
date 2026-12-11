@@ -139,7 +139,7 @@ function Growth() {
   )
 }
 
-const workTabs = ['All', 'Client work', 'Web apps', 'Live demos']
+const workTabs = ['All', 'Client work', 'Education', 'Web apps', 'Live demos']
 
 function Work() {
   const [tab, setTab] = useState('All')

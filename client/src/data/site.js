@@ -83,6 +83,16 @@ export const projects = [
     tags: ['WordPress', 'SEO', 'Appointment form', 'Mobile-first'],
   },
   {
+    title: '11+ MathsQuest',
+    category: 'Education',
+    type: 'Education · 11+ exam preparation',
+    url: 'https://11plusmathsquest.com',
+    image: '/work/11plusmathsquest.jpg',
+    description:
+      'A UK 11+ maths practice platform: about 16,000 questions across 8 challenge levels, timed mock tests, progress tracking and subscription plans, built for families preparing for selective school entrance.',
+    tags: ['React', 'FastAPI', 'PostgreSQL', 'Subscriptions'],
+  },
+  {
     title: 'TrustVault',
     category: 'Web apps',
     type: 'Web app · Secure document sharing',
