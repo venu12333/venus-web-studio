@@ -104,3 +104,31 @@ test('digital marketing section lists all growth services and leads to contact',
   await sec.getByRole('link', { name: 'Grow my business' }).click()
   await expect(page.locator('#contact')).toBeInViewport()
 })
+
+test('menu links never leave #section in the address, so refresh starts at the top', async ({ page }) => {
+  const toggle = page.getByRole('button', { name: 'Toggle menu' })
+  if (await toggle.isVisible()) await toggle.click()
+  await page.getByRole('banner').getByRole('link', { name: 'Work', exact: true }).click()
+  await expect(page.locator('#work')).toBeInViewport()
+  expect(new URL(page.url()).hash).toBe('')
+  await page.reload()
+  await page.waitForTimeout(800)
+  expect(await page.evaluate(() => window.scrollY)).toBe(0)
+})
+
+test('page stays still when nobody touches it', async ({ page }) => {
+  await page.waitForTimeout(300)
+  const start = await page.evaluate(() => window.scrollY)
+  await page.waitForTimeout(3000)
+  expect(await page.evaluate(() => window.scrollY)).toBe(start)
+})
+
+test('coming back from a demo lands on Work, then a refresh starts at the top', async ({ page }) => {
+  await page.goto('/demo/clinic')
+  await page.getByRole('link', { name: /veenus web studio/ }).first().click()
+  await expect(page.locator('#work')).toBeInViewport()
+  await expect.poll(() => new URL(page.url()).hash).toBe('')
+  await page.reload()
+  await page.waitForTimeout(800)
+  expect(await page.evaluate(() => window.scrollY)).toBe(0)
+})

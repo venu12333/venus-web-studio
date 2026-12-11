@@ -16,10 +16,42 @@ function ScrollToTop() {
       window.scrollTo(0, 0)
       return
     }
-    // Wait a moment for layout (styles, lazy pages) before jumping to the section.
-    const t = setTimeout(() => document.querySelector(hash)?.scrollIntoView(), 120)
-    return () => clearTimeout(t)
+    // Arrived with a #section (e.g. "Back to veenus" from a demo): jump there once,
+    // then drop the #section from the address so a refresh starts at the top again.
+    const clean = () => window.history.replaceState(window.history.state, '', pathname + window.location.search)
+    // If the visitor clicks/scrolls/touches first, their action wins over the arrival jump.
+    const cancel = () => { clearTimeout(t); clean(); stop() }
+    const events = ['click', 'wheel', 'touchstart', 'keydown']
+    const stop = () => events.forEach((ev) => window.removeEventListener(ev, cancel, true))
+    events.forEach((ev) => window.addEventListener(ev, cancel, true))
+    const t = setTimeout(() => {
+      stop()
+      document.querySelector(hash)?.scrollIntoView()
+      clean()
+    }, 120)
+    return () => { clearTimeout(t); stop() }
   }, [pathname, hash])
+  return null
+}
+
+// In-page links ("#services", "/#work" while already on "/") scroll smoothly
+// without leaving "#..." in the address bar.
+function SmoothAnchors() {
+  useEffect(() => {
+    const onClick = (e) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+      const a = e.target.closest('a[href*="#"]')
+      if (!a || a.target === '_blank') return
+      const url = new URL(a.href, window.location.href)
+      if (url.origin !== window.location.origin || url.pathname !== window.location.pathname || !url.hash) return
+      const el = document.getElementById(decodeURIComponent(url.hash.slice(1)))
+      if (!el) return
+      e.preventDefault()
+      el.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
+    }
+    document.addEventListener('click', onClick)
+    return () => document.removeEventListener('click', onClick)
+  }, [])
   return null
 }
 
@@ -31,6 +63,7 @@ export default function App() {
   return (
     <>
       <ScrollToTop />
+      <SmoothAnchors />
       <Suspense fallback={<div className="min-h-screen" />}>
       <Routes>
         <Route path="/" element={<Home />} />
