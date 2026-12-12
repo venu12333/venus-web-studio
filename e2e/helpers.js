@@ -3,7 +3,7 @@ import { expect } from '@playwright/test'
 export const isLive = !!process.env.BASE_URL
 export const routes = ['/', '/demo/clinic', '/demo/real-estate', '/demo/restaurant']
 export const WHATSAPP = '919966479469'
-export const EMAIL = 'bukkavenugopalreddy306@gmail.com'
+export const EMAIL = 'veenuswebstudio@gmail.com'
 
 // Collects uncaught page errors and same-origin console errors for the whole test.
 export function watchErrors(page) {

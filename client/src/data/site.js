@@ -10,7 +10,7 @@ export const site = {
 
   // Contact details
   // Email is never shown on the page. It's kept in two parts and only joined when someone clicks an email button.
-  emailUser: 'bukkavenugopalreddy306',
+  emailUser: 'veenuswebstudio',
   emailDomain: 'gmail.com',
   phone: '+91 99664 79469',
   whatsapp: '919966479469',      // digits only, with country code (used for wa.me link)
