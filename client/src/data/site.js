@@ -15,7 +15,7 @@ export const site = {
   phone: '+91 99664 79469',
   whatsapp: '919966479469',      // digits only, with country code (used for wa.me link)
   github: 'https://github.com/venu12333',
-  linkedin: '',                  // optional
+  linkedin: 'https://www.linkedin.com/in/venugopal-reddy-veenus',  // switch to the company page once it exists
   instagram: '',                 // optional
 
   showPrices: false,             // set true to show the package prices below

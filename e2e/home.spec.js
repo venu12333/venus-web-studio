@@ -167,3 +167,12 @@ test('email address is never shown, but every email button opens a pre-filled em
   await floating.click()
   await expect(floating).toHaveAttribute('href', `mailto:${EMAIL}?subject=Website%20enquiry`)
 })
+
+test('footer links to LinkedIn in a new tab', async ({ page }) => {
+  await page.goto('/')
+  const link = page.locator('footer').getByRole('link', { name: 'LinkedIn' })
+  await expect(link).toBeVisible()
+  await expect(link).toHaveAttribute('href', 'https://www.linkedin.com/in/venugopal-reddy-veenus')
+  await expect(link).toHaveAttribute('target', '_blank')
+  await expect(link).toHaveAttribute('rel', /noopener/)
+})
