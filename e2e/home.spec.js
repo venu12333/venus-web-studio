@@ -176,3 +176,8 @@ test('footer links to LinkedIn in a new tab', async ({ page }) => {
   await expect(link).toHaveAttribute('target', '_blank')
   await expect(link).toHaveAttribute('rel', /noopener/)
 })
+
+test('footer shows the studio is in Bengaluru', async ({ page }) => {
+  await page.goto('/')
+  await expect(page.locator('footer')).toContainText('Bengaluru, India')
+})

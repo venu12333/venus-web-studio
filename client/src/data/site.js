@@ -6,7 +6,7 @@
 export const site = {
   brand: 'veenus web studio',      // brand name, always lowercase
   tagline: 'Websites that bring you customers.',
-  city: 'Hyderabad, India',
+  city: 'Bengaluru, India',
 
   // Contact details
   // Email is never shown on the page. It's kept in two parts and only joined when someone clicks an email button.
