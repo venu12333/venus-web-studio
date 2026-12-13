@@ -3,6 +3,8 @@ import { Routes, Route, useLocation } from 'react-router-dom'
 import Home from './pages/Home.jsx'
 import NotFound from './pages/NotFound.jsx'
 import { wakeServer } from './lib/api.js'
+import { initAnalytics } from './lib/analytics.js'
+import { site } from './data/site.js'
 
 // Demos load only when someone opens them, keeping the home page fast.
 const Clinic = lazy(() => import('./demos/Clinic.jsx'))
@@ -60,6 +62,8 @@ export default function App() {
   // Render's free backend sleeps when idle; ping it as soon as anyone visits
   // so it's awake by the time they submit the contact form.
   useEffect(() => { wakeServer() }, [])
+  // Google Analytics (does nothing until site.gaId is set).
+  useEffect(() => { initAnalytics(site.gaId) }, [])
 
   return (
     <>

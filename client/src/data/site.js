@@ -18,6 +18,7 @@ export const site = {
   linkedin: 'https://www.linkedin.com/in/venugopal-reddy-veenus',  // switch to the company page once it exists
   instagram: '',                 // optional
 
+  gaId: 'G-1Z0GDL94N1',                    // Google Analytics Measurement ID, e.g. 'G-ABC123XYZ' (empty = off)
   showPrices: false,             // set true to show the package prices below
 }
 
