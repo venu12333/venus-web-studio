@@ -10,7 +10,7 @@ import Icon from '../components/Icon.jsx'
 import Reveal from '../components/Reveal.jsx'
 import EmailLink from '../components/EmailLink.jsx'
 import WhatsAppIcon from '../components/WhatsAppIcon.jsx'
-import { site, whatsappLink, industries, projects, features, process, plan, faqs, growthServices } from '../data/site.js'
+import { site, whatsappLink, industries, projects, features, process, plan, faqs, growthServices, appServices } from '../data/site.js'
 
 function ProjectLink({ project, className, children }) {
   return project.url.startsWith('/')
@@ -34,7 +34,7 @@ function Hero() {
       <div className="container-x flex min-h-[640px] items-center py-20 sm:min-h-[720px]">
         <div className="max-w-2xl text-white">
           <p className="animate-rise inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-sm font-medium backdrop-blur">
-            <Sparkles className="h-4 w-4 text-amber-300" /> Website design & development
+            <Sparkles className="h-4 w-4 text-amber-300" /> Websites, web apps & mobile apps
           </p>
           <h1 className="animate-rise mt-6 text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl lg:text-6xl" style={{ animationDelay: '120ms' }}>
             Hi, we're veenus. <br />
@@ -42,7 +42,8 @@ function Hero() {
           </h1>
           <p className="animate-rise mt-6 max-w-xl text-lg text-slate-200" style={{ animationDelay: '240ms' }}>
             Custom websites for <strong className="text-white">doctors & clinics</strong>, <strong className="text-white">real estate</strong>,
-            <strong className="text-white"> restaurants</strong> and <strong className="text-white">local businesses</strong>. Beautiful on every phone, tablet and laptop.
+            <strong className="text-white"> restaurants</strong> and <strong className="text-white">businesses of every size</strong>, plus
+            <strong className="text-white"> e-commerce, booking systems and mobile apps</strong> for bigger projects. Beautiful on every phone, tablet and laptop.
           </p>
           <div className="animate-rise mt-8 flex flex-wrap gap-3" style={{ animationDelay: '360ms' }}>
             <a href="#contact" className="btn-primary">Get your website <ArrowRight className="h-4 w-4" /></a>
@@ -59,7 +60,7 @@ function Hero() {
   )
 }
 
-const tickerItems = ['Doctors & Clinics', 'Real Estate', 'Restaurants & Cafés', 'Digital Marketing', 'SEO', 'Salons & Spas', 'Gyms & Fitness', 'Google Ads', 'Schools & Tutors', 'Web Apps']
+const tickerItems = ['Doctors & Clinics', 'Real Estate', 'Restaurants & Cafés', 'Digital Marketing', 'SEO', 'Salons & Spas', 'Gyms & Fitness', 'Google Ads', 'Schools & Tutors', 'Web Apps', 'E-commerce', 'Mobile Apps', 'Dashboards & Portals']
 
 function Ticker() {
   const row = (hidden) => (
@@ -111,6 +112,36 @@ function Services() {
         <div className="mt-14 grid gap-6 sm:grid-cols-2">
           {industries.map((s, i) => <Reveal key={s.key} delay={(i % 2) * 120} className="flex"><ServiceCard s={s} /></Reveal>)}
         </div>
+      </div>
+    </section>
+  )
+}
+
+function Apps() {
+  return (
+    <section id="apps" className="bg-ink py-20 text-white sm:py-28">
+      <div className="container-x">
+        <Reveal>
+          <div className="mx-auto max-w-2xl text-center">
+            <p className="text-sm font-semibold uppercase tracking-widest text-fuchsia-300">Apps & larger projects</p>
+            <h2 className="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">Not just websites. Full web & mobile applications.</h2>
+            <p className="mt-4 text-slate-300">From a one-page site to a complete platform. Our lead developer brings 9+ years of building large-scale systems for banking, insurance, media and hospitality companies.</p>
+          </div>
+        </Reveal>
+        <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {appServices.map((a, i) => (
+            <Reveal key={a.title} delay={(i % 3) * 100}>
+              <div className="group h-full rounded-2xl border border-white/10 bg-white/5 p-6 transition hover:-translate-y-1 hover:border-fuchsia-400/40 hover:bg-white/10">
+                <span className="grid h-12 w-12 place-items-center rounded-xl bg-gradient-to-br from-brand-600 to-fuchsia-500 text-white">
+                  <Icon name={a.icon} className="h-6 w-6" />
+                </span>
+                <h3 className="mt-4 text-lg font-bold">{a.title}</h3>
+                <p className="mt-2 text-sm text-slate-300">{a.text}</p>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+        <Reveal><div className="mt-10 text-center"><a href="#contact" className="btn-primary">Discuss your project <ArrowRight className="h-4 w-4" /></a></div></Reveal>
       </div>
     </section>
   )
@@ -305,6 +336,7 @@ export default function Home() {
         <Ticker />
         <Hero />
         <Services />
+        <Apps />
         <Growth />
         <Work />
         <Features />

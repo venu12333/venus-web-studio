@@ -67,6 +67,16 @@ export const industries = [
   },
 ]
 
+// "Apps & larger projects": shows we build more than small websites.
+export const appServices = [
+  { icon: 'ShoppingCart', title: 'E-commerce & Online Stores', text: 'Full online stores with product catalogues, cart, online payments, order tracking and an admin panel.' },
+  { icon: 'CalendarCheck', title: 'Booking & Ordering Systems', text: 'Appointment, table, event and service bookings, or online food ordering, with confirmations and a staff dashboard.' },
+  { icon: 'LayoutDashboard', title: 'Portals & Dashboards', text: 'Secure customer, patient, student or partner portals with login, roles and live reports.' },
+  { icon: 'Smartphone', title: 'Mobile Apps', text: 'Android and iOS apps for your customers or your staff, connected to your website and data.' },
+  { icon: 'Boxes', title: 'Business Software', text: 'Custom CRM, inventory, billing and workflow tools built around how your business actually works.' },
+  { icon: 'Plug', title: 'Integrations & APIs', text: 'Payment gateways, WhatsApp, SMS, email, maps and third-party systems connected securely.' },
+]
+
 // "More than websites": growth services offered alongside the website.
 export const growthServices = [
   { icon: 'Megaphone', title: 'Digital Marketing', text: 'Social media posts, reels and campaigns on Instagram, Facebook and WhatsApp that keep customers coming back.' },
@@ -196,6 +206,7 @@ export const plan = {
 
 export const faqs = [
   { q: 'How long does a website take?', a: 'A one-page site takes about 3–5 days. A full business site usually takes 1–2 weeks, depending on how quickly the content (text and photos) is ready.' },
+  { q: 'Do you only build small websites?', a: 'No. We build everything from a one-page site to large web applications, e-commerce stores, booking systems, portals, dashboards and mobile apps. Our lead developer has 9+ years of experience building large-scale platforms for banking, insurance, media and hospitality companies.' },
   { q: 'Do I need to buy a domain and hosting?', a: 'We can handle it all for you. Your own .com or .in domain and reliable hosting come at minimal charges, and we set everything up so you don’t have to.' },
   { q: 'Can I update the website myself?', a: 'You don’t need to. Maintenance & support are free: just send us the changes on WhatsApp and we’ll update the site for you.' },
   { q: 'Will my website show up on Google?', a: 'Yes. Every site comes with full SEO: page titles and descriptions, a sitemap, Google Search Console and a properly set up Google Business Profile, which matters most for local businesses.' },

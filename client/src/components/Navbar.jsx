@@ -6,6 +6,7 @@ import LogoMark from './LogoMark.jsx'
 
 const links = [
   { href: '/#services', label: 'Services' },
+  { href: '/#apps', label: 'Apps' },
   { href: '/#marketing', label: 'Marketing' },
   { href: '/#work', label: 'Work' },
   { href: '/#process', label: 'Process' },

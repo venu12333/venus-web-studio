@@ -25,7 +25,7 @@ test('brand is lowercase veenus everywhere; logo goes home', async ({ page }) =>
 })
 
 test('menu links scroll to each section', async ({ page }) => {
-  for (const [label, id] of [['Services', 'services'], ['Marketing', 'marketing'], ['Work', 'work'], ['Process', 'process'], ['Package', 'pricing'], ['FAQ', 'faq']]) {
+  for (const [label, id] of [['Services', 'services'], ['Apps', 'apps'], ['Marketing', 'marketing'], ['Work', 'work'], ['Process', 'process'], ['Package', 'pricing'], ['FAQ', 'faq']]) {
     const toggle = page.getByRole('button', { name: 'Toggle menu' })
     if (await toggle.isVisible()) await toggle.click()
     await page.getByRole('banner').getByRole('link', { name: label, exact: true }).click()
@@ -101,6 +101,16 @@ test('digital marketing section lists all growth services and leads to contact',
   for (const t of ['Digital Marketing', 'SEO & Google Ranking', 'Google Business Profile', 'Google & Meta Ads', 'Logo & Branding', 'Custom Web Apps'])
     await expect(sec.getByRole('heading', { name: t, exact: true })).toBeAttached()
   await sec.getByRole('link', { name: 'Grow my business' }).click()
+  await expect(page.locator('#contact')).toBeInViewport()
+})
+
+test('apps section shows larger projects and leads to contact', async ({ page }) => {
+  const sec = page.locator('#apps')
+  await expect(sec.getByRole('heading', { level: 2 })).toHaveText('Not just websites. Full web & mobile applications.')
+  for (const t of ['E-commerce & Online Stores', 'Booking & Ordering Systems', 'Portals & Dashboards', 'Mobile Apps', 'Business Software', 'Integrations & APIs'])
+    await expect(sec.getByRole('heading', { name: t, exact: true })).toBeAttached()
+  await expect(page.locator('section').first()).toContainText('e-commerce, booking systems and mobile apps')
+  await sec.getByRole('link', { name: 'Discuss your project' }).click()
   await expect(page.locator('#contact')).toBeInViewport()
 })
 
